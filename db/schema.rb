@@ -10,8 +10,43 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_17_095124) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "event_read_models", force: :cascade do |t|
+    t.string "billetto_event_id"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "image_link"
+    t.string "location_name"
+    t.integer "organiser_id"
+    t.string "organiser_name"
+    t.datetime "start_time"
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.index ["billetto_event_id"], name: "index_event_read_models_on_billetto_event_id"
+  end
+
+  create_table "events", force: :cascade do |t|
+    t.string "address_line"
+    t.string "billetto_event_id"
+    t.string "city"
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.datetime "end_time"
+    t.string "image_link"
+    t.string "location_name"
+    t.integer "organiser_id"
+    t.string "organiser_name"
+    t.string "postal_code"
+    t.datetime "start_time"
+    t.string "state"
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.string "url"
+    t.index ["billetto_event_id"], name: "index_events_on_billetto_event_id", unique: true
+    t.index ["state"], name: "index_events_on_state"
+  end
 end
