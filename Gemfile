@@ -26,14 +26,11 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 gem 'faraday', '~> 2.14'
+gem 'redis'
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "rubocop-rails-omakase", require: false
   gem 'rspec-rails', '~> 7.0'
   gem 'pry-byebug', '~> 3.0'
-end
-
-group :test do
-  
 end

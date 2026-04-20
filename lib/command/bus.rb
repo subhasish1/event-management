@@ -10,7 +10,7 @@ module Command
       method = entry[:method]
 
       handler = handler_class.new
-      handler.public_send(method, command)
+      handler.send(method, command)
     end
   end
 end
